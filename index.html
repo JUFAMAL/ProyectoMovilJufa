@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seguimiento de Ubicación</title>
+    <!-- Firebase App + Auth + Firestore -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src='https://api.mapbox.com/mapbox-gl-js/v2.9.1/mapbox-gl.js'></script>
+    <link href='https://api.mapbox.com/mapbox-gl-js/v2.9.1/mapbox-gl.css' rel='stylesheet' />
+
+    <script src='https://unpkg.com/@turf/turf@6/turf.min.js'></script>
+
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+<!-- Menú lateral -->
+<div class="sidebar">
+    <div class="app-title">Seguimiento de Ubicación</div>
+	<div class="info-item" style="margin: 10px">
+            <div class="info-label">Created by:</div>
+            <div class="info-value">Justin Fabricio Marquez Alanoca</div>
+        </div>
+    <div class="user-info">
+        <div class="info-item">
+            <div class="info-label">Estado:</div>
+            <div class="info-value">
+                <span class="status-indicator" id="status-indicator"></span>
+                <span id="status-text">Desconectado</span>
+            </div>
+        </div>
+        <div class="info-item">
+            <div class="info-label">Última actualización:</div>
+            <div class="info-value" id="last-update">--:--:--</div>
+        </div>
+        <div class="info-item">
+            <div class="info-label">Usuario:</div>
+            <div class="info-value" id="user-email">No autenticado</div>
+        </div>
+    </div>
+
+    <!-- AGREGAR ESTA SECCIÓN NUEVA -->
+    <div id="user-info" class="user-details">
+        <!-- Aquí se mostrará la información adicional del usuario -->
+    </div>
+
+    <div class="auth-section">
+        <button class="auth-button" id="auth-toggle">Iniciar Sesión</button>
+        <div class="auth-form" id="auth-form">
+            <div class="error-message" id="error-message"></div>
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" placeholder="usuario@ejemplo.com">
+            </div>
+            <div class="form-group">
+                <label for="password">Contraseña:</label>
+                <input type="password" id="password" placeholder="Mínimo 6 caracteres">
+            </div>
+
+            <!-- Información adicional para hacer scroll necesario -->
+            <div class="login-info">
+                <h4>Información importante</h4>
+                <p>Para acceder al sistema necesitas:</p>
+                <ul>
+                    <li>Una cuenta previamente registrada</li>
+                    <li>Credenciales válidas de acceso</li>
+                    <li>Conexión a internet estable</li>
+                </ul>
+            </div>
+
+            <div class="form-buttons">
+                <button class="submit-button" id="login-button">
+                    <span class="login-text" id="login-text">Iniciar Sesión</span>
+                    <div class="spinner" id="login-spinner"></div>
+                </button>
+                <button class="cancel-button" id="cancel-auth">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Contenedor del mapa -->
+<div class="map-container">
+    <div id="map"></div>
+    <div class="map-overlay">
+        <h3>Ubicación Actual</h3>
+        <p id="current-location">Esperando datos de ubicación...</p>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

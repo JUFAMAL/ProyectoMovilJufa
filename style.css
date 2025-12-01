@@ -1,0 +1,1127 @@
+:root {
+    --dark-blue: #0C2B4E;
+    --medium-blue: #1A3D64;
+    --light-blue: #1D546C;
+    --light-gray: #F4F4F4;
+    --pale-gray: #EAEFEF;
+    --dark-gray: #333446;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+    background-color: var(--light-gray);
+}
+
+/* Estilos del menú lateral */
+.sidebar {
+    width: 320px;
+    background: linear-gradient(135deg, var(--dark-blue) 0%, var(--medium-blue) 100%);
+    color: var(--pale-gray);
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 3px 0 15px rgba(12, 43, 78, 0.3);
+    z-index: 10;
+    overflow-y: auto;
+    transition: transform 0.3s ease;
+}
+
+.app-title {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 35px;
+    color: var(--pale-gray);
+    text-align: center;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--light-blue);
+    letter-spacing: 0.5px;
+}
+
+.user-info {
+    background-color: rgba(29, 84, 108, 0.3);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    border: 1px solid var(--light-blue);
+    backdrop-filter: blur(10px);
+}
+
+.info-item {
+    margin-bottom: 18px;
+}
+
+.info-label {
+    font-size: 14px;
+    color: var(--pale-gray);
+    margin-bottom: 6px;
+    font-weight: 500;
+    opacity: 0.8;
+}
+
+.info-value {
+    font-size: 16px;
+    color: var(--light-gray);
+    font-weight: 600;
+}
+
+/* Estilos para la información adicional del usuario */
+.user-details {
+    background-color: rgba(29, 84, 108, 0.3);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border: 1px solid var(--light-blue);
+    font-size: 14px;
+}
+
+.user-detail {
+    margin-bottom: 8px;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(29, 84, 108, 0.5);
+}
+
+.user-detail:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.user-detail strong {
+    color: var(--pale-gray);
+    display: inline-block;
+    min-width: 140px;
+}
+
+.auth-section {
+    margin-top: auto;
+    padding-top: 25px;
+    border-top: 2px solid var(--light-blue);
+}
+
+.auth-button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--light-blue) 0%, var(--medium-blue) 100%);
+    color: var(--light-gray);
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 0.5px;
+}
+
+.auth-button:hover {
+    background: linear-gradient(135deg, var(--medium-blue) 0%, var(--light-blue) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(29, 84, 108, 0.4);
+}
+
+.auth-form {
+    display: none;
+    background-color: rgba(26, 61, 100, 0.9);
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 20px;
+    border: 1px solid var(--light-blue);
+    backdrop-filter: blur(10px);
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: var(--pale-gray);
+    font-weight: 500;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--light-blue);
+    background-color: var(--dark-blue);
+    color: var(--light-gray);
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--light-blue);
+    box-shadow: 0 0 0 2px rgba(29, 84, 108, 0.3);
+}
+
+.form-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.form-buttons button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    flex: 1;
+}
+
+.submit-button {
+    background: linear-gradient(135deg, var(--light-blue) 0%, var(--medium-blue) 100%);
+    color: var(--light-gray);
+    position: relative;
+    min-height: 44px;
+}
+
+.submit-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(29, 84, 108, 0.3);
+}
+
+.submit-button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.cancel-button {
+    background-color: var(--dark-gray);
+    color: var(--light-gray);
+}
+
+.cancel-button:hover {
+    background-color: #2a2c3a;
+    transform: translateY(-1px);
+}
+
+/* Estilos del mapa */
+.map-container {
+    flex: 1;
+    position: relative;
+    background-color: var(--light-gray);
+    width: 100%;
+    height: 100vh;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+}
+
+.map-overlay {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    background: linear-gradient(135deg, var(--dark-blue) 0%, var(--medium-blue) 100%);
+    padding: 15px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(12, 43, 78, 0.4);
+    z-index: 1;
+    border: 1px solid var(--light-blue);
+    color: var(--light-gray);
+    min-width: 220px;
+}
+
+.map-overlay h3 {
+    color: var(--pale-gray);
+    margin-bottom: 8px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.map-overlay p {
+    color: var(--light-gray);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Estilos para el estado de carga */
+.loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    font-size: 18px;
+    color: var(--medium-blue);
+    font-weight: 600;
+}
+
+/* Estilos adicionales para mejorar la estética */
+.status-indicator {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #4CAF50;
+    margin-right: 8px;
+}
+
+.status-online {
+    background-color: #4CAF50;
+}
+
+.status-offline {
+    background-color: #f44336;
+}
+
+.error-message {
+    color: #ff6b6b;
+    font-size: 14px;
+    margin: 15px 0;
+    text-align: center;
+    display: none;
+    padding: 10px;
+    background-color: rgba(255, 107, 107, 0.1);
+    border-radius: 6px;
+    border: 1px solid rgba(255, 107, 107, 0.3);
+}
+
+/* Estilos para la barra de desplazamiento */
+.sidebar::-webkit-scrollbar,
+.auth-form::-webkit-scrollbar {
+    width: 8px;
+}
+
+.sidebar::-webkit-scrollbar-track,
+.auth-form::-webkit-scrollbar-track {
+    background: rgba(12, 43, 78, 0.3);
+    border-radius: 4px;
+}
+
+.sidebar::-webkit-scrollbar-thumb,
+.auth-form::-webkit-scrollbar-thumb {
+    background: var(--light-blue);
+    border-radius: 4px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover,
+.auth-form::-webkit-scrollbar-thumb:hover {
+    background: var(--medium-blue);
+}
+
+/* Scrollbar para Firefox */
+.sidebar,
+.auth-form {
+    scrollbar-width: thin;
+    scrollbar-color: var(--light-blue) rgba(12, 43, 78, 0.3);
+}
+
+/* Spinner de carga */
+.spinner {
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top: 3px solid var(--light-blue);
+    width: 20px;
+    height: 20px;
+    animation: spin 1s linear infinite;
+    display: none;
+    margin: 0 auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.login-text {
+    display: block;
+}
+
+/* Información adicional para hacer scroll necesario */
+.login-info {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: rgba(12, 43, 78, 0.4);
+    border-radius: 8px;
+    border-left: 3px solid var(--light-blue);
+}
+
+.login-info h4 {
+    color: var(--pale-gray);
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.login-info p {
+    color: var(--light-gray);
+    font-size: 12px;
+    line-height: 1.4;
+    opacity: 0.8;
+}
+
+.login-info ul {
+    margin: 8px 0;
+    padding-left: 20px;
+}
+
+.login-info li {
+    color: var(--light-gray);
+    font-size: 12px;
+    margin-bottom: 4px;
+    opacity: 0.8;
+}
+
+/* ===== MEDIA QUERIES PARA CELULAR ===== */
+
+/* Menú hamburguesa para móviles */
+.menu-toggle {
+    display: none;
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+    background: var(--light-blue);
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.menu-toggle span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background: white;
+    margin: 5px auto;
+    transition: all 0.3s ease;
+}
+
+/* Para tablets pequeñas y celulares (max-width: 1024px) */
+@media (max-width: 1024px) {
+    body {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        width: 320px;
+        transform: translateX(-100%);
+        z-index: 999;
+        transition: transform 0.3s ease;
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+    }
+
+    .map-container {
+        width: 100%;
+        height: 100vh;
+        margin-left: 0;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .map-overlay {
+        top: 80px;
+        right: 15px;
+        left: 15px;
+        min-width: auto;
+    }
+
+    .auth-form {
+        max-height: 60vh;
+    }
+}
+
+/* Para celulares más pequeños (max-width: 768px) */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .app-title {
+        font-size: 22px;
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+    }
+
+    .user-info {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+
+    .info-item {
+        margin-bottom: 15px;
+    }
+
+    .info-value {
+        font-size: 14px;
+    }
+
+    .map-overlay {
+        top: 70px;
+        right: 10px;
+        left: 10px;
+        padding: 12px 15px;
+    }
+
+    .map-overlay h3 {
+        font-size: 14px;
+    }
+
+    .map-overlay p {
+        font-size: 12px;
+    }
+
+    .auth-form {
+        max-height: 50vh;
+        padding: 15px;
+    }
+
+    .form-buttons {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .form-buttons button {
+        padding: 10px 15px;
+    }
+}
+
+/* Para celulares muy pequeños (max-width: 480px) */
+@media (max-width: 480px) {
+    .sidebar {
+        padding: 20px 15px;
+    }
+
+    .app-title {
+        font-size: 20px;
+        margin-bottom: 20px;
+    }
+
+    .user-info {
+        padding: 12px;
+    }
+
+    .info-label {
+        font-size: 12px;
+    }
+
+    .info-value {
+        font-size: 13px;
+    }
+
+    .user-details {
+        padding: 12px;
+        font-size: 12px;
+    }
+
+    .user-detail strong {
+        min-width: 120px;
+        font-size: 12px;
+    }
+
+    .auth-button {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .menu-toggle {
+        top: 15px;
+        left: 15px;
+        width: 45px;
+        height: 45px;
+    }
+
+    .map-overlay {
+        top: 65px;
+        padding: 10px 12px;
+    }
+}
+
+/* Para dispositivos en orientación landscape */
+@media (max-height: 600px) and (orientation: landscape) {
+    .sidebar {
+        padding: 15px;
+        overflow-y: auto;
+    }
+
+    .app-title {
+        font-size: 18px;
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+    }
+
+    .user-info {
+        padding: 10px;
+        margin-bottom: 15px;
+    }
+
+    .info-item {
+        margin-bottom: 10px;
+    }
+
+    .auth-form {
+        max-height: 40vh;
+        padding: 12px;
+    }
+
+    .form-group {
+        margin-bottom: 12px;
+    }
+
+    .form-group input {
+        padding: 8px 10px;
+    }
+}
+
+/* Overlay para fondo oscuro cuando el menú está abierto */
+.menu-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 998;
+}
+
+.menu-overlay.active {
+    display: block;
+}
+
+/* Asegurar que el mapa ocupe toda la pantalla en móviles */
+@media (max-width: 1024px) {
+    html, body {
+        height: 100%;
+        overflow: hidden;
+    }
+
+    .map-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    #map {
+        width: 100%;
+        height: 100%;
+    }
+}
+
+/* Añade esto a tu CSS existente */
+.geofence-alert {
+    font-family: Arial, sans-serif;
+}
+
+@keyframes alertPulse {
+    0% {
+        transform: translate(-50%, -50%) scale(0.8);
+        opacity: 0;
+    }
+    70% {
+        transform: translate(-50%, -50%) scale(1.05);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+}
+
+/* Efecto de vibración para mayor énfasis */
+@keyframes vibrate {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    25% { transform: translate(-50%, -50%) rotate(1deg); }
+    50% { transform: translate(-50%, -50%) rotate(0deg); }
+    75% { transform: translate(-50%, -50%) rotate(-1deg); }
+    100% { transform: translate(-50%, -50%) rotate(0deg); }
+}
+
+.geofence-alert.vibrate {
+    animation: vibrate 0.3s linear;
+}
+
+
+/* Estilos para el recuadro de funciones */
+.functions-panel {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    background: linear-gradient(135deg, var(--dark-blue) 0%, var(--medium-blue) 100%);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(12, 43, 78, 0.4);
+    z-index: 1;
+    border: 1px solid var(--light-blue);
+    color: var(--light-gray);
+    min-width: 200px;
+    max-width: 300px;
+}
+
+.functions-panel h3 {
+    color: var(--pale-gray);
+    margin-bottom: 15px;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--light-blue);
+}
+
+.function-item {
+    margin-bottom: 12px;
+    padding: 10px;
+    background-color: rgba(29, 84, 108, 0.3);
+    border-radius: 8px;
+    border: 1px solid rgba(29, 84, 108, 0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.function-item:hover {
+    background-color: rgba(29, 84, 108, 0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(29, 84, 108, 0.3);
+}
+
+.function-item:last-child {
+    margin-bottom: 0;
+}
+
+.function-item.active {
+    background-color: rgba(29, 84, 108, 0.7);
+    border-color: var(--light-blue);
+    box-shadow: 0 0 0 2px rgba(29, 84, 108, 0.5);
+}
+
+.function-label {
+    font-size: 14px;
+    color: var(--light-gray);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.function-icon {
+    width: 20px;
+    height: 20px;
+    background-color: var(--light-blue);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+.function-description {
+    font-size: 12px;
+    color: var(--pale-gray);
+    margin-top: 5px;
+    opacity: 0.8;
+    line-height: 1.3;
+}
+
+/* Estados de función */
+.function-status {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.function-enabled {
+    background-color: #4CAF50;
+}
+
+.function-disabled {
+    background-color: #f44336;
+}
+
+.function-pending {
+    background-color: #ff9800;
+}
+
+/* Para tablets pequeñas y celulares (max-width: 1024px) */
+@media (max-width: 1024px) {
+    .functions-panel {
+        position: fixed;
+        top: auto;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: calc(100% - 40px);
+        max-width: 400px;
+        min-width: auto;
+        max-height: 200px;
+        overflow-y: auto;
+        z-index: 100;
+    }
+
+    .functions-panel h3 {
+        font-size: 14px;
+        margin-bottom: 10px;
+        position: sticky;
+        top: 0;
+        background: linear-gradient(135deg, var(--dark-blue) 0%, var(--medium-blue) 100%);
+        padding: 5px 0;
+    }
+
+    .function-items-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+    }
+
+    .function-item {
+        flex: 1;
+        min-width: 120px;
+        margin-bottom: 0;
+        padding: 8px;
+    }
+
+    .function-label {
+        font-size: 12px;
+        flex-direction: column;
+        text-align: center;
+        gap: 5px;
+    }
+
+    .function-description {
+        display: none; /* Ocultar descripción en móvil para ahorrar espacio */
+    }
+
+    .function-icon {
+        width: 16px;
+        height: 16px;
+        font-size: 10px;
+    }
+}
+
+/* Para celulares más pequeños (max-width: 768px) */
+@media (max-width: 768px) {
+    .functions-panel {
+        bottom: 15px;
+        width: calc(100% - 30px);
+        padding: 15px;
+        max-height: 180px;
+    }
+
+    .function-item {
+        min-width: 100px;
+        padding: 6px;
+    }
+
+    .function-label {
+        font-size: 11px;
+    }
+
+    .function-items-container {
+        gap: 6px;
+    }
+}
+
+/* Para celulares muy pequeños (max-width: 480px) */
+@media (max-width: 480px) {
+    .functions-panel {
+        bottom: 10px;
+        width: calc(100% - 20px);
+        padding: 12px;
+        max-height: 150px;
+    }
+
+    .function-items-container {
+        gap: 4px;
+    }
+
+    .function-item {
+        min-width: 80px;
+        padding: 5px;
+    }
+
+    .function-label {
+        font-size: 10px;
+    }
+
+    .function-icon {
+        width: 14px;
+        height: 14px;
+    }
+}
+
+/* Para dispositivos en orientación landscape */
+@media (max-height: 600px) and (orientation: landscape) {
+    .functions-panel {
+        max-height: 120px;
+        padding: 10px;
+    }
+
+    .function-item {
+        padding: 4px;
+    }
+
+    .function-label {
+        font-size: 10px;
+    }
+}
+
+/* Asegurar que el panel de funciones esté por encima del overlay del menú */
+.functions-panel {
+    z-index: 100;
+}
+
+@media (max-width: 1024px) {
+    .functions-panel {
+        z-index: 100;
+    }
+}
+
+
+/* Estilos para el panel de funciones */
+.functions-panel {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    background: linear-gradient(135deg, var(--dark-blue) 0%, var(--medium-blue) 100%);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(12, 43, 78, 0.4);
+    z-index: 1;
+    border: 1px solid var(--light-blue);
+    color: var(--light-gray);
+    min-width: 250px;
+    max-width: 300px;
+}
+
+.functions-panel h3 {
+    color: var(--pale-gray);
+    margin-bottom: 15px;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--light-blue);
+}
+
+.function-items-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.function-item {
+    padding: 12px;
+    background-color: rgba(29, 84, 108, 0.3);
+    border-radius: 8px;
+    border: 1px solid rgba(29, 84, 108, 0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.function-item:hover {
+    background-color: rgba(29, 84, 108, 0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(29, 84, 108, 0.3);
+}
+
+.function-item.active {
+    background-color: rgba(29, 84, 108, 0.7);
+    border-color: var(--light-blue);
+    box-shadow: 0 0 0 2px rgba(29, 84, 108, 0.5);
+}
+
+.function-label {
+    font-size: 14px;
+    color: var(--light-gray);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+
+.function-icon {
+    width: 24px;
+    height: 24px;
+    background-color: var(--light-blue);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+.function-description {
+    font-size: 12px;
+    color: var(--pale-gray);
+    opacity: 0.8;
+    line-height: 1.3;
+}
+
+/* Estados de función */
+.function-status {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.function-enabled {
+    background-color: #4CAF50;
+}
+
+.function-disabled {
+    background-color: #f44336;
+}
+
+.function-pending {
+    background-color: #ff9800;
+}
+
+/* Media Queries para el panel de funciones */
+@media (max-width: 1024px) {
+    .functions-panel {
+        position: fixed;
+        top: auto;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: calc(100% - 40px);
+        max-width: 400px;
+        min-width: auto;
+        max-height: 200px;
+        overflow-y: auto;
+        z-index: 100;
+    }
+
+    .functions-panel h3 {
+        font-size: 14px;
+        margin-bottom: 10px;
+        position: sticky;
+        top: 0;
+        background: linear-gradient(135deg, var(--dark-blue) 0%, var(--medium-blue) 100%);
+        padding: 5px 0;
+    }
+
+    .function-items-container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .function-item {
+        margin-bottom: 0;
+        padding: 10px;
+        text-align: center;
+    }
+
+    .function-label {
+        flex-direction: column;
+        gap: 5px;
+        text-align: center;
+    }
+
+    .function-description {
+        display: none;
+    }
+
+    .function-icon {
+        width: 20px;
+        height: 20px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .functions-panel {
+        bottom: 15px;
+        width: calc(100% - 30px);
+        padding: 15px;
+        max-height: 180px;
+    }
+
+    .function-item {
+        padding: 8px;
+    }
+
+    .function-label {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .functions-panel {
+        bottom: 10px;
+        width: calc(100% - 20px);
+        padding: 12px;
+        max-height: 160px;
+    }
+
+    .function-items-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+    }
+
+    .function-item {
+        padding: 6px;
+    }
+
+    .function-label {
+        font-size: 11px;
+    }
+
+    .function-icon {
+        width: 18px;
+        height: 18px;
+        font-size: 10px;
+    }
+}
+
+/* Para dispositivos en orientación landscape */
+@media (max-height: 600px) and (orientation: landscape) {
+    .functions-panel {
+        max-height: 140px;
+        padding: 10px;
+    }
+
+    .function-item {
+        padding: 6px;
+    }
+
+    .function-label {
+        font-size: 11px;
+    }
+}
+
+/* Asegurar que el panel de funciones esté por encima de otros elementos */
+.functions-panel {
+    z-index: 1000;
+}
+
+.custom-controls {
+    z-index: 1001;
+}
